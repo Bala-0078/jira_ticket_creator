@@ -1,0 +1,32 @@
+name: Jira Ticket Creator
+
+on:
+  workflow_dispatch:   # Run manually from Actions tab
+  push:                # Or trigger on push
+    branches:
+      - main
+
+jobs:
+  create-ticket:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install jira certifi
+
+      - name: Run Jira Ticket Creator
+        env:
+          JIRA_SERVER: ${{ secrets.JIRA_SERVER }}
+          JIRA_USER: ${{ secrets.JIRA_USER }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+        run: |
+          python jira_ticket_creator.py
